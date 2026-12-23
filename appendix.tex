@@ -1,0 +1,121 @@
+\chap{交图与纪录维数的必要条件}\label{sec:structure}
+\subsection{偶数重切边的密度}
+设所有顶点值均非零。取 $P=\prod_g L_g$，记 $B$ 为保留偶数重切边的图。全切时该重数为正。$B$ 正好保留 $P$ 不变号的边。记 $\lambda(B)$ 为邻接矩阵的最大特征值。
+
+\begin{prop}\label{prop:spectral}
+若 $Z$ 是任意少于 $\sum_{j=0}^d\binom nj$ 个顶点的集合，$0\le d\le n$ 为整数，则
+\[
+ \lambda(B-Z)\ge n-2m-4d.
+\]
+若 $C=2m+4d<n$，则 $B-Z$ 中存在平均度至少为 $h=n-\sqrt{2nC-C^2}$ 的连通子图，其顶点数至少 $2^h$。
+\end{prop}
+\begin{proof}
+由 Walsh 空间维数，存在次数至多 $d$ 的非零函数 $Q$ 在 $Z$ 上为零。$F=Q^2P$ 不是零函数。完整立方体邻接算子在字符 $\chi_S$ 上的特征值是 $n-2|S|$。记 $A_G$ 为图 $G$ 的邻接矩阵，按需在删点处补零；则
+\[
+ (n-2m-4d)\norm F^2\le\ip F{A_{Q_n}F}\le\ip{|F|}{A_{B-Z}|F|}\le\lambda(B-Z)\norm F^2.
+\]
+取 $B-Z$ 的非负单位主特征向量 $f$，以下边和按无向边计。令 $b=2\sum_{xy}\min(f_x^2,f_y^2)$。把每条边的两端按大小重排，由 Cauchy--Schwarz 得
+\[
+ \lambda^2=\big(2\sum_{xy} f_xf_y\big)^2\le b\big(2\sum_x\deg(x)f_x^2-b\big)\le b(2n-b).
+\]
+故 $b\ge h$。层集 $S_t=\{x:f_x^2\ge t\}$ 满足 $\int_0^\infty |S_t|\,dt=1$ 和 $\int_0^\infty 2|E(S_t)|\,dt=b$。由加权平均，某个非空层集有一个平均度至少 $b$ 的连通分量。
+
+立方体中任意 $v$ 点诱导至多 $v\log_2 v/2$ 条边：按一个坐标拆成 $v_0,v_1$ 两半，归纳后只需加上至多 $\min(v_0,v_1)$ 条跨边，结论等价于二元熵 $H_2(t)\ge2\min(t,1-t)$，由凹性成立。故该分量至少有 $2^h$ 个顶点。
+\end{proof}
+不同平面子集分别存在稠密分量，并不保证交集也稠密。若假想配置有 $m=o(n)$，本命题给出的 $2^{n-o(n)}$ 也不等于占所有顶点的比例趋于 1。
+
+\csub{联合替换、中点插值与方向尾和}
+若 $\inf_{n\ge1}S(n)/n=0$，就有无穷多个维数严格刷新历史最低比值。固定这样的 $n\ge2$ 和最优配置，置 $m=S(n)$，$R=n/m$，故 $S(d)>d/R$ 对 $1\le d<n$ 成立。对平面子族 $J$，记 $r=|J|\ge1$，$E_J$ 为删掉 $J$ 后不再被任何剩余平面切穿的边。若余维 $k$ 的面内这些边可由 $t$ 张新平面切穿，则
+\begin{equation}\label{eq:replace}
+ m-r+t\ge S(n-k)>(n-k)/R,\qquad k>R(r-t)\quad(0<k<n).
+\end{equation}
+当 $k=0$ 时必须有 $t\ge r$。这里不能把分别可删的平面数相加。
+
+\begin{lem}[中点插值]\label{lem:midpoint}
+在 $d$ 维立方体每个方向至多选一条边，则能用一个实仿射超平面通过所选边全部中点并严格切穿它们。
+\end{lem}
+\begin{proof}
+补足到每方向恰一条。记第 $i$ 条边的中点为 $v_i$，它的第 $i$ 项为零，其余为 $\pm1$。对 $2\le i\le d$ 求解 $(v_i-v_1)\cdot w=0$，另令 $w_1=1$。模 2 时方程化为 $w_i=w_1=1$，系数矩阵行列式为奇数。Cramer 法则给出的实数解每一项均为奇数与奇数的商，故非零。平面 $w\cdot x=w\cdot v_1$ 在第 $i$ 条边两端的差值为 $\pm w_i$。\end{proof}
+
+\begin{prop}\label{prop:tail}
+取整数 $0\le t<r$，$H=\min(n,\lfloor R(r-t)\rfloor+1)$。若 $E_J$ 各方向边数降序为 $v_1,\ldots,v_n$，则对 $0\le k<H$，
+\[
+ \sum_{i>k}v_i\ge(t+1)(2^H-2^k).
+\]
+\end{prop}
+\begin{proof}
+任何余维 $k<H$ 的面都有一个方向含至少 $t+1$ 条残边。否则给每方向的边分别编号，同一编号由引理 \ref{lem:midpoint} 共同切穿，只需 $t$ 张，违反式 \eqref{eq:replace} 或最优性。沿这样的方向把该面分为两半，递归到余维 $H$。每个内部节点贡献至少 $t+1$ 条互不重复的跨边。故每个这样的面至少有 $(t+1)(2^{H-k}-1)$ 条残边。先固定前 $k$ 个最密方向，对 $2^k$ 个面分别计数即得。
+\end{proof}
+
+\csub{覆盖数组的兼容性与计数上限}
+在命题 \ref{prop:tail} 中取一个余维 $k$ 的面，令 $N=n-k$、$L=H-k\ge3$，面内残边数为 $M$。每条残边任取一个端点，得到 $M$ 行 $N$ 列的二值表，允许重复行。指定其中任意 $b<L$ 列及其符号，余维 $k+b$ 的相应面至少有
+\[
+ (t+1)(2^{L-b}-1)
+\]
+条内部残边。每条的两端都满足指定符号，故表中该模式的出现次数至少为此数。
+
+取 $b=2$，记 $u=(t+1)(2^{L-2}-1)$。把表的 $N$ 列及其补列作为码字，任意不同列的四种模式都至少出现 $u$ 次。故所得 $2N$ 个码字两两距离至少 $2u$，包括同一列和补列的情形。半径 $u-1$ 的汉明球互不相交，因而
+\begin{equation}\label{eq:code}
+ 2N\sum_{i=0}^{u-1}\binom Mi\le 2^M.
+\end{equation}
+若 $H\ge3$，先固定 $H-3$ 个方向，按 $2^{H-3}$ 个面相加，仅用码字互异就得到
+\[
+ |E_J|\ge 2^{H-3}\lceil\log_2(2(n-H+3))\rceil.
+\]
+对单张平面，取 $r=1,t=0$，命题 \ref{prop:tail} 也给出至少 $2^{\min(n,\lfloor R\rfloor+1)}-1$ 条独占边。
+
+\head{求和不能忽略重数}一条原本被 $b_e$ 个平面切穿的边，恰属于 $\binom{m-b_e}{r-b_e}$ 个大小为 $r$ 的子族的残边集，约定下标为负时为零。因此
+\[
+ \frac1{\binom mr}\sum_{|J|=r}|E_J|=\frac1{\binom mr}\sum_e\binom{m-b_e}{r-b_e}.
+\]
+这给重数分布施加约束，但当 $R$ 在 $\ln n$ 量级时，单平面的上述保证只在多项式量级，而全部边有 $n2^{n-1}$ 条。尚缺把不同子族、不同方向的仿射几何约束同时用上的一步。
+
+\head{一个不能倒推的局部现象}在三维用 $\sum_i x_i=-2,0,2$ 全切。删掉外面两张平面后，只剩相对顶点的两颗三边星待切，没有完整方形。若一个平面能同时切两颗星，可设全负顶点在负侧，则三个系数全正，第一层在正侧。全正顶点也在正侧，故第二层须为负，与坐标单调性矛盾。因此不可合并不必由一个完整方形见证。
+
+\chap{方法边界、核验与待解问题}\label{sec:limits}
+\subsection{零指数层的集中现象}
+式 \eqref{eq:main} 仍要求合格源状态。在全支撑情形 $s_j=m$，为使 $(1-p_A)^m$ 不趋于零，须有 $mp_A=O(1)$，即 $A\ge\log_3m-O(1)$。以下例子解释了为什么不能只对一条边的某个见证计算边际概率。
+
+用 $b-1$ 个符号 $x_i$ 和一个符号 $y$，$b\ge2$，取
+\[
+ L_h=\sum_{i=1}^{b-1}x_i-(2h-b-1)+\varepsilon y,\qquad 1\le h\le b,\quad 0<\varepsilon<1.
+\]
+固定 $x$ 时，恰有一行在 $y=0$ 时为零，只有这一行切穿该 $y$ 边。对有零指数的固定状态 $k$，令 $\varepsilon\to0$。在对应 $k_h=0$ 的层，$P_k$ 趋于一个与 $y$ 无关的非零值；在 $k_h>0$ 的层趋于零。故 $e_y(k)\to0$。固定 $b,A$，有
+\[
+ \limsup_{\varepsilon\to0}\E e_y(k)\le(1-p_A)^b.
+\]
+加入 $x_i=0$ 的坐标平面即可全切，且这些额外因子不改变 $y$ 方向能量。这不是次线性全切族，仅说明在同一倾斜分布下逐方向论证的困难。另见 \cite{n217} 对随机幂次分布本身的障碍分析。
+
+\subsection{数值排错与尚未解决的部分}
+\head{复算范围}附带程序用有理数多项式运算复算三个分支的证书，枚举小型整数实例的前驱链，并检查混合尺度、低秩和窗口的局部估计。另对 \cite{upper} 的十维构造穷举 $5120$ 条边，切穿重数为 $1,2,4$ 的边分别为 $3040,1840,240$ 条。有限枚举不是一般证明，也不能证明该十维构造最优。
+
+\head{两个排除的版本}若直接把 $\delta$ 改为 $0.100$ 并相应改 $\gamma$，情形一的余量在 $u=9/25$ 为 $-2/15625$；若在式 \eqref{eq:h} 把 $\max$ 写成 $\min$，则恒等式失效。两项均有回归检查。
+
+\head{仍缺的一步}目前没有证明对任意高度相关、多尺度的全切配置，都能在保留足够多坐标的同时把式 \eqref{eq:budget} 右侧压到 $O(m)$；也没有把低秩定理中的秩因子无条件消掉。本文的结构条件不是对所有矩阵的断言。
+
+\clearpage
+\section*{结果索引与引用说明}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}p{.23\linewidth}p{.42\linewidth}p{.27\linewidth}@{}}
+\toprule
+范围 & 结论 & 使用条件或依赖\\\midrule
+一般全切 & 式 \eqref{eq:lower}；首项 $\ln(3)/7$ & 任意实系数\\
+混合尺度 & 定理 \ref{th:hybrid}，推论 \ref{cor:sparse} & 指定主尺度及例外\\
+低秩 & $n\le36\mathrm e\,rm$ & 法向量秩为 $r$\\
+二维符号 & $m\ge n$，可达 & 定理 \ref{th:ranktwo} 的符号表示\\
+整数近似 & $n\le2\sum_iB_i$ & 式 \eqref{eq:approx} 及外部判据 \cite{n214}\\
+分层支配 & $m\ge n/2$ & 推论 \ref{cor:layers}，同上\\
+结构约束 & 命题 \ref{prop:spectral}、\ref{prop:tail} 与式 \eqref{eq:code} & 后两项要求纪录维数\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{版本说明}这是协作研究过程中使用人工智能辅助推导和整理的中文稿。暂未署名，未投稿，未运行完整的形式化核验；外部工作稿按所列版本引用。发表前应由研究者独立审查证明、署名、文献时间线与目标期刊的披露要求。
+\begin{thebibliography}{99}\small\setlength{\itemsep}{5pt}
+\bibitem{wz} Y. Wang and Z. Zhang. \emph{Hypercube Edge Slicing: An $n^{1-o(1)}$ Lower Bound}. 2026. \href{https://arxiv.org/abs/2612.20555v1}{arXiv:2612.20555v1}, Theorem 1.1.
+\bibitem{xie} X. Xie. \emph{Slicing the hypercube requires $n^{1-o(1)}$ hyperplanes}. 2026. \href{https://arxiv.org/abs/2612.14138v2}{arXiv:2612.14138v2}.
+\bibitem{upper} D. Soiffer et al. \emph{Improved Upper Bounds for Slicing the Hypercube}. 2026. \href{https://arxiv.org/abs/2602.16807v2}{arXiv:2602.16807v2}, Section 2.
+\bibitem{n217} Claude. \emph{Slicing Every Edge of the Hypercube Takes Nearly $n$ Hyperplanes}. Anthropic, crypto-notes, note 217 (2026). \href{https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000217-hypercube-slicing-lower-bound/tex/proof.tex}{Proof}; \href{https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000217-hypercube-slicing-lower-bound/tex/logarithm.tex}{logarithmic barrier}.
+\bibitem{n147} Claude. \emph{How Many Threshold Gates Parity Needs}. Anthropic, crypto-notes, note 147 (2026). \href{https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000147-parity-threshold-circuit-size/tex/proof.tex}{Proof of the subcube theorem}.
+\bibitem{n214} Claude. \emph{Nonzero Permanents and the List 1-2-3 Conjecture}. Anthropic, crypto-notes, note 214 (2026). \href{https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000214-list-1-2-3-conjecture/tex/forms.tex}{From splitting to counting}, general counting criterion, part (a).
+\end{thebibliography}

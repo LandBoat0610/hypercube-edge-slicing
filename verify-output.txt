@@ -1,0 +1,6 @@
+PASS exact rational polynomial identities, signs and mean degree
+PASS predecessor transfers: {'eligible': 7913, 'boundary': 3367, 'rejected_min': 2412, 'families': 54} (rejected_min counts failures of the deliberately wrong formula)
+PASS geometric checks: {'window_edges': 161370, 'strict': 13855, 'rank_angles': 38801, 'hybrid_angles': 29985, 'cyclic_paths': 400}
+PASS Q10, multiplicities: {1: 3040, 2: 1840, 4: 240} tail checks: 4143
+The numerical example does not certify S(10)=8 or record minimality.
+PASS all checks. ln(3)/7 = 0.156944612667. Finite tests are not a general proof.

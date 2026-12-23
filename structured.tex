@@ -1,0 +1,147 @@
+\chap{同一行的主尺度与例外方向}\label{sec:hybrid}
+对若干带行号的正数 $(g,s)$，称方向 $j$ 的边受保护，若某个这样的 $g$ 切穿它且 $s\le |a_{gj}|\le5s$。设共选 $K$ 个这样的尺度。为每条未受保护的边固定一个切穿者，$I_j$ 是方向 $j$ 上选中的行号集合。每对行号和方向只计算一次。微扰截距后沿用原来的分配。
+
+\begin{thm}[混合尺度]\label{th:hybrid}
+逐行取整数 $A_g\ge0$，要求 $g\in\bigcup_j I_j$ 时 $A_g\ge1$。沿用定理 \ref{th:main} 的公式，含 $\mu_0=0$。则
+\begin{equation}\label{eq:hybrid}
+ \sum_{j=1}^n\prod_{g\in I_j}(1-p_{A_g})\le7\Big(K+\sum_g\mu_{A_g}\Big).
+\end{equation}
+\end{thm}
+\begin{proof}
+用 \cite{n147} 的张量思路，置 $U=\bigotimes_{(g,s)}(L_g,5s/\sqrt6)$，空积为 1。逐行在 $0,\ldots,A_g$ 独立取指数，概率仍正比于 $3^{k_g}$。以 $P_k=U\prod_g L_g^{k_g}$、$Z_k=\sum_x\norm{P_k(x)}^2$ 代替标量多项式及其平方范数。固定方向，令
+\[
+ r_k(x)=\ip{P_k(x)}{P_k(y)}/Z_k,\quad m_k(x)=\norm{P_k(x)}\norm{P_k(y)}/Z_k.
+\]
+把正质量分成未保护部分 $H_k$、受保护部分 $B_k$；负质量仍为 $N_k$。分别记幅度和角度损失为 $d_k=1-\sum_x m_k(x)$、$D_k=\sum_x(m_k(x)-|r_k(x)|)$。内积恰为零时全部相应质量归入 $D_k$。于是
+\[
+ 1=N_k+H_k+B_k+d_k+D_k,\qquad e_j(k)=N_k+(d_k+D_k)/2.
+\]
+在受保护边上，将相应两端的绝对值除以 $5s/\sqrt6$ 得 $p,q$，其和 $t\in[2\sqrt6/5,2\sqrt6]$。因 $0\le pq\le t^2/4$，$|1-pq|/t\le\max(1/t,t/4-1/t)\le5/(2\sqrt6)$。该因子余弦平方为 $(1-pq)^2/[(1-pq)^2+t^2]\le25/49$。归一化内积在张量积上相乘，故 $B_k\le(5/2)D_k$。
+
+只对 $I_j$ 定义合格集与前驱。状态单射用到的乘积关系对逐点范数成立，端点换位只在未保护且 $r_k>0$ 处进行，乘子仍是标量。引理 \ref{lem:ratio} 仅用逐点范数，故保留 $d_k$ 而非 $d_k+D_k$；式 \eqref{eq:h} 只需 $H_k\le1-d_k$。于是如前有 $\E_G(H_k+N_k+d_k)\le7\E N_k+\tfrac72\E d_k$，当 $I_j$ 为空亦显然。加回 $B_k+D_k\le\tfrac72D_k$，再按方向求和，以次数 $K+\sum_g k_g$ 收尾。
+\end{proof}
+
+\csub{例外总数与可优化的参数}
+取共同上限 $A\ge1$。记 $U_* =\sum_j|I_j|$，即未保护边所需的不同“方向、见证行”对数。一对只计算一次，即使它负责很多条边。由并集界，式 \eqref{eq:hybrid} 给出
+\begin{equation}\label{eq:budget}
+ n\le7K+7m\mu_A+p_A U_*.
+\end{equation}
+这是定理 \ref{th:hybrid} 的直接推论，不是另一项独立的改进。与只数非零系数相比，不必为同一条边的所有切穿者付费。
+
+\begin{cor}\label{cor:sparse}
+若每行最多使用 $c$ 个五倍区间，在相应区间之外的非零系数总数至多为 $bm$，则
+\[
+ m\ge \frac{n}{1+7\big(c+\lceil\log_3(2+b)\rceil\big)}.
+\]
+\end{cor}
+\begin{proof}
+取每条未保护边的任一切穿者，必有 $U_*\le bm$。取 $A=\lceil\log_3(2+b)\rceil$，则 $bp_A\le1$，且 $\mu_A\le A$。代入式 \eqref{eq:budget} 即可。
+\end{proof}
+当 $c=O(1)$ 时，平均每行常数个例外对应线性界；若 $b=(\log n)^{O(1)}$，则有 $\Omega(n/\log\log n)$；若 $b=n^{o(1)}$，则超过 $n/\log n$ 一个趋于无穷的因子。这些都要求给定的结构条件。
+
+\head{对低密度配置的约束}设 $R=n/m\ge28$，若选取 $K\le n/28$ 个带行号尺度，则令 $A=\lfloor R/28\rfloor$，得到
+\[
+ U_*\ge \frac{n-7K-7m\mu_A}{p_A}\ge \frac n4(3^{A+1}-1).
+\]
+这对每种保护方案及其见证分配都成立，对任一坐标面也可以用该面的维数和存活平面数重新计算。它没有说明一定能找到 $K$ 和 $U_*$ 同时很小的方案。
+
+\head{量级的例子}若每行有任意多个系数落在 $[s,5s]$ 或 $[-5s,-s]$，另外只有两个任意实系数，则 $c=1,b=2$ 适用，不要求每行选同一 $s$。反过来，若每行有很多相互远离的量级，每层都有大量坐标，仅靠此推论未必有效。第 \ref{sec:layer} 节另行处理层间有支配关系的情形。
+
+\chap{低秩法向量与闭合路径}\label{sec:rank}
+令 $A_0=(a_{gi})$ 为法向量矩阵，不把截距拼入矩阵。记 $r=\operatorname{rank}_{\mathbb R}A_0$。本节不用随机幂次，也不用外部计数判据。
+
+\begin{thm}[截断列界]\label{th:rank}
+任意全切配置满足 $n\le36\mathrm e\,rm$，其中 $\mathrm e$ 是自然对数的底。
+\end{thm}
+\begin{proof}
+\textbf{第一步：逐列寻找一行。} 固定方向 $j$，记 $I=\{g:a_{gj}\ne0\}$，构造向量多项式
+\[
+ P(x)=\bigotimes_{g\in I}\left(L_g(x),\sqrt8\,|a_{gj}|\right).
+\]
+它处处非零、次数至多 $s_j=|I|$。记 $\theta_i(x)$ 为 $P(x),P(x^{(i)})$ 的夹角。向量差的长度至少是第一向量到第二向量张成直线的距离，故以 $\norm{P(x)}^2$ 为权重平均，式 \eqref{eq:energy} 给某点 $x$ 满足 $\sum_i\sin^2\theta_i(x)\le4s_j$。
+
+选一行 $g$ 切穿这个 $x$ 的 $j$ 边，故 $|L_g(x)|<2|a_{gj}|$。写 $u=L_g(x)/|a_{gj}|$，$t=x_i a_{gi}/|a_{gj}|$。归一化内积在张量积上相乘，故整体正弦平方至少为该行因子的正弦平方，即
+\[
+ \sin^2\theta_i(x)\ge\frac{32t^2}{(8+u^2)(8+(u-2t)^2)}\ge\frac19\min(1,t^2).
+\]
+后一式用 $8+u^2\le12$ 以及 $8+(u-2t)^2\le24\max(1,t^2)$。因此每个 $j$ 可各自选一行 $a^{(j)}$，其第 $j$ 项非零，并满足
+\begin{equation}\label{eq:trunc}
+ \sum_i\min\left(1,\left|a^{(j)}_i/a^{(j)}_j\right|^2\right)\le36s_j\le T:=36m.
+\end{equation}
+\textbf{第二步：联合计数。} 以 $p=1/T$ 独立保留每列，记所得列集为 $C$。投影到 $A_0|_C$ 的行空间，将正交投影的对角元记作 $\tau_j$，未保留列上补零。对每种选择均有 $\sum_j\tau_j\le r$。若 $j$ 被保留，用单位化的 $a^{(j)}|_C$ 测试该投影，得
+\[
+ \tau_j\ge\left(1+\sum_{i\in C\setminus\{j\}}\left|a_i^{(j)}/a_j^{(j)}\right|^2\right)^{-1}.
+\]
+设除 $j$ 外，比值平方至少 1 的项有 $b$ 个，其余项之和为 $s$。于是 $b+s\le T-1$。要求保留 $j$ 而不保留这 $b$ 个大项，余项仍独立。由 Jensen 不等式，
+\[
+ \E\tau_j\ge\frac{p(1-p)^b}{1+ps}\ge p(1-p)^{T-1}\ge\frac1{\mathrm e T}.
+\]
+这里 $1+ps\le(1-p)^{-s}$，且 $(1-1/T)^{T-1}\ge\mathrm e^{-1}$。按 $j$ 求和即证。
+\end{proof}
+
+\csub{二维符号表示给出的最优界}
+\begin{thm}\label{th:ranktwo}
+若有平面向量 $u_g,v_j\in\mathbb R^2$，使得对每个 $a_{gj}\ne0$ 都有 $a_{gj}\ip{u_g}{v_j}>0$，则全切蕴含 $m\ge n$。特别地，$r\le2$ 时成立。
+\end{thm}
+\begin{proof}
+全切排除了零列，故 $v_j\ne0$。选一条不与任何 $v_j$ 共线的过原点直线，选符号 $\epsilon_j\in\{\pm1\}$，使全部 $\epsilon_j v_j$ 在同一开半平面中。按它们的极角大小排列坐标，并列任意。对任何非恒定行，忽略其零系数后，$\epsilon_j a_{gj}$ 按此顺序至多变号一次，因为极角范围小于 $\pi$。
+
+从 $-\epsilon$ 出发，按此顺序各翻一位到 $\epsilon$，再按\emph{相同}顺序各翻一位返回。行 $g$ 的增量依次为 $2\epsilon_j a_{gj}$，随后为其逐项相反数。在循环意义下，正增量只有一段，负增量也只有一段；零增量不影响单调性。因此每行沿此 $2n$ 步闭路至多严格切穿两步。每步都须至少被切穿一次，得 $2m\ge2n$。$r\le2$ 时用秩分解即可得到所需向量。
+\end{proof}
+\head{可达性}取 $n$ 个平行平面 $\sum_jx_j=-n+2i-1$，$1\le i\le n$。每条边在相邻层之间，恰由一个平面切穿。故在上述受限类中 $m=n$ 可达；并非说一般 $S(n)=n$。
+
+\head{为何不直接推广}在任意高维中，一条给定的半圆排序不一定使所有行只有一个符号转折。更强的路径说法，即对任意 $m$ 张平面都存在长度 $\Omega(n)$、按重数计总切穿不超过 $O(m)$ 的路径，也不成立。取所有 $\sigma\in\{\pm1\}^n$ 的平面 $\sigma\cdot x=t$，奇数维取 $t=0$ 并去掉正负重复，偶数维取 $t=1$。固定方向 $j$ 的一条边，切穿条件是 $\sum_{i\ne j}\sigma_i x_i=t$，故每条边的切穿比例都是
+\[
+ 2^{1-n}\binom{n-1}{\lfloor(n-1)/2\rfloor}=\Theta(n^{-1/2}).
+\]
+任意长度 $\Omega(n)$ 的路按重数计至少有 $\Omega(m\sqrt n)$ 次切穿。这里的 $m$ 很大，不否定只针对稀疏配置的路径猜测。
+
+\chap{可分层近似的系数}\label{sec:layer}
+本节的主张使用文献 \cite{n214} 的线性形式计数判据。为使依赖清楚，先列出所需的准确版本，再证明从它到切边结论的全部步骤。
+
+\head{外部输入（特征零，二值列表）}给定实线性形式 $H_i$，变量取 $\{-1,1\}$，每个形式须避开不超过 $T_i$ 个指定值，$T_i\ge1$。令 $N(K)$ 是行集 $K$ 中线性形式实际用到的变量之并。若对每个非空 $K$ 都有
+\begin{equation}\label{eq:hall}
+ |N(K)|\ge\sum_{i\in K}T_i+|K|-1,
+\end{equation}
+则存在同时避开所有指定值的赋值。这是 \cite{n214} 中一般计数判据 (a) 取每个变量容量为 1，再应用组合零点定理的结论。本文不重证其矩阵分裂定理，也未独立运行其形式化项目。
+
+\begin{thm}[可遗传的整数近似，依赖上述输入]\label{th:approx}
+为每行 $i$ 给定正整数 $B_i$。对该行非零系数下标的任一非空子集 $J$，假定存在正实数 $s$、整数向量 $q\in\mathbb Z^J$ 和整数 $1\le T\le B_i$，满足
+\begin{equation}\label{eq:approx}
+ \norm q_\infty\le T\le\norm q_1,\qquad \sum_{j\in J}|a_{ij}/s-q_j|\le T.
+\end{equation}
+各次选择可随 $i,J$ 改变。若全切，则 $n\le2\sum_i B_i$。
+\end{thm}
+
+\head{端点窗口}在当前坐标面上，忽略常数行。对一行选取式 \eqref{eq:approx} 中的参数，在没有系数的自由位置补 $q_j=0$。令 $H(x)=q\cdot x$，$c$ 是当前行截距除以 $s$。所有 $H$ 值具有同一奇偶性。半开区间 $[c-T,c+T)$ 中恰有 $T$ 个该奇偶性的整数，令它们构成禁集。
+
+若某边两端真实函数严格异号，负端满足 $H<c+T$，正端满足 $H>c-T$。若两端均不落入窗口，负端必小于 $c-T$，正端必至少为 $c+T$，两值相差严格超过 $2T$。这不可能，因为单坐标跳幅至多 $2\norm q_\infty\le2T$。所以每条被该行切穿的边至少有一个端点落入窗口。又 $H$ 两极值相距 $2\norm q_1\ge2T$，半开窗口不能同时包含两者；每个单行都可以避开。
+
+\csub{联合消元与不依赖层数的推论}
+\begin{proof}[定理 \ref{th:approx} 的证明]
+按自由坐标数归纳，零维平凡。记各禁集为 $D_i$，令
+\[
+ P(x)=\prod_i\prod_{t\in D_i}(H_i(x)-t).
+\]
+若它在立方体上不是零函数，则支撑集是独立集：每条边有一行切它，因而一端令 $P$ 为零。于是每个 $e_j(P)=1/2$，式 \eqref{eq:energy} 给出 $n/2\le\sum_i T_i$。这一分支不使用外部输入。
+
+若 $P$ 恒为零，选按\textbf{行}极小的覆盖 $J_0$。单行可避，故 $|J_0|\ge2$。由 \eqref{eq:hall} 的逆否命题，有非空 $K\subseteq J_0$ 满足
+\[
+ |N(K)|\le\sum_{i\in K}T_i+|K|-2.
+\]
+这里 $N(K)$ 是整数近似 $q$ 的支撑之并，不是原法向量支撑。若 $K$ 为严格子集，极小性保证 $K$ 可同时避开，置 $D=K$。若 $K=J_0$，取 $T_h$ 最小的行 $h$，仅要求避开 $D=K\setminus\{h\}$。此时也可同时避开。两种情形都有
+\[
+ 1\le |N(K)|\le 2\sum_{i\in D} T_i.
+\]
+第二种情形使用 $\sum_{i\in K}(T_i-1)\ge2(T_h-1)$。按一个避开 $D$ 的赋值固定 $N(K)$ 的坐标。各 $H_i$（$i\in D$）在余下整个面上避开窗口，故由端点性质，$D$ 不再切任何剩余边。其余行的系数为原行的子向量，仍可重新选择近似。归纳得
+\[
+ n\le |N(K)|+2\sum_{i\notin D} B_i\le 2\sum_i B_i.
+\]
+\end{proof}
+
+\begin{cor}[任意多层]\label{cor:layers}
+若每行的不同非零绝对值为 $w_1>\cdots>w_L>0$，各出现 $n_1,\ldots,n_L$ 次，且对每层均有 $\sum_{h>j}n_hw_h\le w_j$，则 $m\ge n/2$。层数和各层重数不必有统一上界。
+\end{cor}
+\begin{proof}
+在任意非空限制上取最大剩余绝对值 $s=w_j$。该层按符号取 $q=\pm1$，其余层取零。式 \eqref{eq:approx} 对 $T=B_i=1$ 成立。\end{proof}
+\head{例}给定任意正整数重数，令 $w_L=1$，逐层向上取 $w_j=1+\sum_{h>j}n_hw_h$。这说明上述族能同时具有许多层和很大的层重数。不能把条件误读为仅相邻两层相差常数倍。

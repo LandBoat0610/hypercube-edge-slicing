@@ -1,0 +1,205 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice using XeLaTeX. No shell escape or external images.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,xeCJK}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\definecolor{ink}{HTML}{172D40}\definecolor{sea}{HTML}{006C68}\definecolor{muted}{HTML}{51667A}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={超立方体切边的定量下界：前驱换位、低秩与分层系数},pdfsubject={研究稿 v1.0；一般线性下界仍未解决}}
+\setlength{\parindent}{2em}\setlength{\parskip}{3pt plus 1pt}\linespread{1.17}
+\setlength{\emergencystretch}{2em}\raggedbottom\allowdisplaybreaks[1]
+\makeatletter
+\def\ps@cube{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\fontsize{8.5}{11}\selectfont\color{muted}超立方体切边的定量下界\hfil\color{sea}RESEARCH NOTE\quad /\quad 2026.12}\vskip4pt\hrule height .35pt}}\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{muted}研究稿\quad v1.0\hfil\color{ink}\thepage}}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.3ex}{1.1ex}{\sffamily\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.5ex plus -.2ex}{.65ex}{\sffamily\large\bfseries\color{sea}}}
+\makeatother
+\pagestyle{cube}
+\newtheoremstyle{zh}{6pt}{6pt}{\normalfont}{}{\color{sea}\sffamily\bfseries}{.}{.65em}{}
+\theoremstyle{zh}\newtheorem{thm}{定理}\newtheorem{lem}[thm]{引理}\newtheorem{cor}[thm]{推论}\newtheorem{prop}[thm]{命题}
+\renewcommand{\proofname}{证明}\renewcommand{\refname}{参考资料}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\one}{\mathbf 1}\newcommand{\ee}{\mathbf e}
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\head}[1]{\par\noindent{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\chap}[1]{\clearpage\section{#1}}
+\newcommand{\csub}[1]{\clearpage\subsection{#1}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\color{sea}\bfseries DISCRETE GEOMETRY\quad /\quad 离散几何\hfill 研究稿 v1.0}\par
+\vskip 5pt\noindent{\color{sea}\rule{\linewidth}{1.1pt}}\par\vspace{8mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{24}{31}\selectfont 超立方体切边的定量下界}\par
+\vspace{1mm}\noindent{\sffamily\color{muted}\fontsize{16}{22}\selectfont 前驱换位、低秩与分层系数}\par
+\vspace{4mm}\noindent{\large Quantitative Bounds for Hypercube Edge Slicing}\par
+\vspace{1mm}\noindent{\small\color{muted}2026 年 12 月 24 日\quad /\quad 公开资料基础上的研究草稿，未经同行评审}\par
+\vspace{6mm}
+\head{摘要}记 $S(n)$ 为严格切穿 $n$ 维超立方体全部边所需的最少实仿射超平面数。我们在已有随机幂次方法中比较一对相邻状态的两个内积，利用最大前驱映射的单射性转移截断势，得到对 $n\ge2$ 的显式下界
+\[
+ \boxed{\displaystyle S(n)\ \ge\ \frac{n}{7\lceil\log_3 n\rceil-1}.}
+\]
+其 $n/\ln n$ 首项系数为 $\ln(3)/7$。同一能量估计还允许一行系数中部分尺度交给向量多项式处理，其余方向单独指定切穿见证。另有两组与截距无关的线性特例：若法向量矩阵秩为 $r$，则 $n\le 36\mathrm e\,rm$；秩至多二时 $m\ge n$。若每行在任意坐标限制下都可作有界的整数近似，则使用线性形式的计数判据得到 $n\le 2\sum_i B_i$。最后给出纪录维数的联合替换约束与逐方向能量法的障碍。
+
+\head{结论范围}一般实系数下仍有对数损失。文中未证明 $S(n)=\Omega(n)$，亦未给出反例。分层定理明确依赖一项外部计数判据；其余主要结果给出直接证明。没有作世界纪录或优先权声明。
+
+\vspace{3mm}\noindent{\color{muted}\small 关键词：超立方体；超平面切边；Walsh 分析；矩阵秩；覆盖数组}\par
+\vfill\noindent{\color{sea}\rule{\linewidth}{.5pt}}\par
+\noindent{\small\color{muted}阅读导航\quad §1--3 一般下界与代数证书\quad §4 混合尺度\quad §5 低秩\quad §6 分层系数\\\phantom{阅读导航\quad}§7 交图与极小配置\quad §8 方法边界、核验与文献}
+
+\chap{问题、背景与主定理}
+\label{sec:intro}
+写 $Q_n=\{-1,1\}^n$，$[n]=\{1,\ldots,n\}$，$x^{(j)}$ 表示翻转 $x$ 的第 $j$ 个坐标。令
+\[
+ L_g(x)=\sum_{i=1}^n a_{gi}x_i-c_g,\qquad 1\le g\le m.
+\]
+若每条边 $xy$ 都至少有一行满足 $L_g(x)L_g(y)<0$，称该族\textbf{全切}。只经过一个端点不算切穿。仿射代换给出与 $\{0,1\}^n$ 相同的问题。只要不改变法向量，即可对截距作足够小的扰动，保持全部原严格切穿并使所有顶点值非零。涉及切穿重数时，一律对指定的、无零值的配置讨论。
+
+记 $S(n)$ 为全切所需的最少平面数。坐标平面给出 $S(n)\le n$。Soiffer 等人\cite{upper} 给出了十维八平面的构造，按块得到 $4n/5+O(1)$。Xie\cite{xie} 用逐次限制和舍入得到 $n^{1-o(1)}$。Wang 与 Zhang\cite{wz} 及研究笔记 217\cite{n217} 用随机幂次乘积得到 $\Omega(n/\log n)$。本文保留后两者的框架，研究相邻幂次状态之间能够共享多少能量。
+
+\begin{thm}[方向支撑界]\label{th:main}
+令 $s_j=|\{g:a_{gj}\ne0\}|$。任给正整数 $A$，置
+\[
+ p_A=\frac{2}{3^{A+1}-1},\qquad \mu_A=A-\frac12+\frac{A+1}{3^{A+1}-1}.
+\]
+每个全切族均满足
+\begin{equation}\label{eq:main}
+ \sum_{j=1}^n(1-p_A)^{s_j}\le7m\mu_A.
+\end{equation}
+\end{thm}
+
+由 $s_j\le m$ 及 $(1-p_A)^m\ge1-mp_A$，有 $m\ge n/(7\mu_A+np_A)$。取 $A=\lceil\log_3 n\rceil$，$n\ge2$，则 $7\mu_A+np_A\le7A-1$；等价的充分条件为 $14(A+1)+5\le11\cdot3^A$，从 $A=1$ 起归纳即可。因而
+\begin{equation}\label{eq:lower}
+ S(n)\ge\frac{n}{7\lceil\log_3 n\rceil-1}
+ =\left(\frac{\ln3}{7}+o(1)\right)\frac n{\ln n}.
+\end{equation}
+\head{比较口径}文献 \cite{wz} 的定理 1.1 明列系数为 $\ln(3)/20$。对其参数式直接最大化 $\ln a/(6a+2)$，最优点满足 $a(\ln a-1)=1/3$，约为 $3.03396$。其系数约 $0.054934$；式 \eqref{eq:lower} 的系数约 $0.156945$。比较仅限所引版本的两种估计，不是 $S(n)$ 本身的变化。
+
+\chap{随机幂次与两种单射}
+\label{sec:shift}
+各行独立取 $k_g\in\{0,\ldots,A\}$，概率正比于 $3^{k_g}$，联合律为 $\nu$。由等比和及其导数，$\Pr(k_g=0)=p_A$，$\E k_g=\mu_A$。写
+\[
+ P_k(x)=\prod_g L_g(x)^{k_g},\qquad Z_k=\sum_xP_k(x)^2>0.
+\]
+固定方向 $j$，记 $y=x^{(j)}$。端点和均对全体 $x$ 求和，每条无向边两次。定义
+\begin{align*}
+ r_k(x)&=P_k(x)P_k(y)/Z_k, & H_k&=\sum_x\pos{r_k(x)},\\
+ N_k&=\sum_x\pos{-r_k(x)}, &d_k&=1-H_k-N_k\ge0.
+\end{align*}
+最后一个不等式由 Cauchy--Schwarz 得出。$N_k$ 是异号质量，$d_k$ 是两端绝对值不匹配的损失。直接展开可得
+\begin{equation}\label{eq:energy}
+ e_j(k):=\frac1{4Z_k}\sum_x(P_k(x)-P_k(y))^2=N_k+d_k/2,
+ \qquad \sum_j e_j(k)\le\sum_g k_g.
+\end{equation}
+第二式用到 Walsh 字符 $\chi_S(x)=\prod_{i\in S}x_i$：翻转 $j$ 仅改变 $j\in S$ 的项。因此总能量是按平方系数加权的平均次数，而布尔多线性化不增加次数。向量值情形对各分量求和即可。
+
+置 $I=\{g:a_{gj}\ne0\}$，全切保证 $I\ne\varnothing$。称 $k$ 合格，若 $g\in I$ 时均有 $k_g>0$，合格集记 $G$。下文 $\E_G X=\sum_{k\in G}\nu(k)X_k$，\textbf{不是条件期望}。
+
+\head{状态单射}对合格 $k$，在 $g\in I$ 中最大化 $a_{gj}^2 Z_{k-\ee_g}$，同分取编号最小的行；$\ee_g$ 是单位向量。定义
+\[
+ \ell=\psi(k)=k-\ee_g,\qquad R_k=\frac{Z_k}{a_{gj}^2 Z_\ell}.
+\]
+若 $\ell+\ee_g$ 和 $\ell+\ee_h$ 同映到 $\ell$，$g\ne h$，则两条极值比较中至少一条严格，乘得
+\[
+ Z_{\ell+\ee_g-\ee_h} Z_{\ell+\ee_h-\ee_g}<Z_\ell^2.
+\]
+两多项式之积逐点为 $P_\ell^2$，与 Cauchy--Schwarz 矛盾。因此 $\psi$ 单射。$\ell$ 可能不合格；仍因 $\nu(k)=3\nu(\ell)$，对任意非负量 $b$ 有
+\begin{equation}\label{eq:inj}\E_G b_{\psi(k)}\le3\E b_k.\end{equation}
+
+\csub{端点单射与相邻状态的两个约束}
+\head{端点单射}每条方向 $j$ 的边事先固定一个切它的见证 $h(x)\in I$，与 $k$ 无关。对合格 $k$，定义
+\[
+ S_k=\sum_{x:r_k(x)>0}-r_{k-\ee_{h(x)}}(x).
+\]
+减一次见证幂后乘积变号。两端异号且绝对值之和为 $2|a_{hj}|$，故 $|L_h(x)L_h(y)|\le a_{hj}^2$。由 $g$ 的极大性，正项 $r_k(x)$ 至多为对应负质量的 $1/R_k$ 倍。端点映射 $(k,x)\mapsto(k-\ee_{h(x)},x)$ 是单射，因为 $x$ 确定见证。因此
+\begin{equation}\label{eq:edge} S_k\ge R_kH_k,\qquad \E_G S_k\le3\E N_k.\end{equation}
+这里的 $h(x)$ 一般不等于状态单射选出的 $g$；两者不能互换。以上两种换位沿用 \cite{n217} 的思路。
+
+\begin{lem}[相邻状态]\label{lem:ratio}
+对合格 $k$ 和 $\ell=\psi(k)$，记
+\[
+ u=1-d_\ell,\quad v=1-d_k,\quad a=(1+u)/2,\quad z=\sqrt{(1-v)/2},
+\quad F=\big(\sqrt{a(1-z^2)}+\sqrt{1-a}\,z\big)^2.
+\]
+则 $0<F\le1$，且
+\begin{equation}\label{eq:ratio} u^2\le R_k F,\qquad R_\ell\le R_k F\quad\text{若 }\ell\in G.\end{equation}
+\end{lem}
+\begin{proof}
+在顶点计数测度下令 $f=|P_\ell|/\sqrt{Z_\ell}$，$w=|P_k|/\sqrt{Z_k}$，$T=|L_g|/|a_{gj}|$。有 $w=Tf/\sqrt{R_k}$，两向量均为单位向量。$J$ 表示交换方向 $j$ 的两端，故 $\ip f{Jf}=u$，$\ip w{Jw}=v$。在 $J$ 的正负特征空间内，$f$ 的投影范数平方为 $a,1-a$，$w$ 的为 $1-z^2,z^2$。两部分分别用 Cauchy--Schwarz，得 $\ip w{Jf}$ 与 $\ip wf$ 均不超过 $\sqrt F$。
+
+由 $T(x)+T(y)\ge2$，乘 $f(x)f(y)$ 求和即得 $u\le\sqrt{R_k}\ip w{Jf}$。若 $\ell\in G$，在 $\ell$ 的极值问题中仍可试同一行 $g$，于是
+\[
+ R_\ell\le\frac{Z_\ell}{a_{gj}^2 Z_{\ell-\ee_g}}
+ =\big(\E_{f^2}T^{-2}\big)^{-1}\le\big(\E_{f^2}T\big)^2=R_k\ip wf^2.
+\]
+这里 $f^2$ 是概率分布，中间用 Jensen 不等式。特别地 $R_\ell\le R_k$；并不要求两个状态的最优行相同。
+\end{proof}
+
+\chap{截断势的转移与主定理证明}
+\label{sec:potential}
+当 $R_k$ 很小时，式 \eqref{eq:edge} 单独不能控制 $H_k$。引理 \ref{lem:ratio} 表明这种状态与其前驱的幅度损失有关。为避免把同一损失在相邻两步都当作全新的代价，取
+\[
+ \delta=101/1000,\quad \gamma=1-\delta=899/1000,\quad
+ b_k=\begin{cases}\pos{1-2R_k},& k\in G,\\1,&k\notin G,\end{cases}
+ \quad h_k=b_k\pos{d_k-\delta}.
+\]
+由 \eqref{eq:ratio} 可知 $b_\ell\ge b_k$；无论 $\ell$ 是否合格，均有 $b_\ell\ge1-2R_k F$。取 $V=\max(v,\gamma)$。由 $H_k\le v$ 和式 \eqref{eq:edge} 有
+\begin{equation}\label{eq:h}
+ H_k\le2S_k+b_kv=2S_k+b_kV-h_k.
+\end{equation}
+取最大值是必要的，因为 $V-v=\pos{d_k-\delta}$。
+
+\begin{lem}[局部转移]\label{lem:local}
+每个合格源状态 $k$ 都满足
+\begin{equation}\label{eq:local}3b_kV-h_\ell\le\tfrac52d_\ell.\end{equation}
+\end{lem}
+下页给出该标量不等式的完整有理数证书。先说明为何它足以推出一般下界。
+
+\begin{proof}[定理 \ref{th:main} 的证明]
+在恒等式 $1=H_k+N_k+d_k$ 中代入 \eqref{eq:h}、\eqref{eq:local}，对合格状态取未归一化的和。先用端点单射 \eqref{eq:edge}，再用状态单射 \eqref{eq:inj}，得到
+\begin{align*}
+ \nu(G)&\le 2\E_G S_k+\E_G N_k+\E_G d_k
+       +\tfrac56\E_G d_\ell+\tfrac13\E_G h_\ell-\E_G h_k\\
+ &\le 7\E N_k+\tfrac52\E d_k+\E_G d_k+\E_{G^c}h_k\\
+ &\le 7\E N_k+\tfrac72\E d_k=7\E e_j(k).
+\end{align*}
+在第二行，$\tfrac13\E_G h_\ell\le\E h_k$，与负项相抵后只剩 $\E_{G^c}h_k$。而 $0\le h_k\le d_k$，所以最后一项已计入幅度预算。最后对 $j$ 求和，由 $\nu(G)=(1-p_A)^{s_j}$ 和式 \eqref{eq:energy} 得证。各方向的合格集可以不同，所用的指数分布相同。
+\end{proof}
+\head{边界的意义}上式处理了\textbf{落到}零指数的换位，不等于所有零指数都可以作为源状态。两者的区别正是第 \ref{sec:limits} 节反例的要点。
+
+\csub{局部转移的精确代数证书}
+\label{sec:cert}
+\begin{proof}[引理 \ref{lem:local} 的证明]
+以下所有有限小数均表示精确有理数。若 $b_k=0$ 显然。否则写 $R=R_k<1/2$，$b_k=1-2R$，且 $u^2\le RF\le R$。
+
+\head{情形一：$d_k\ge\delta$}此时 $V=\gamma$。由 $h_\ell\ge b_k(\gamma-u)$，有 $3b_kV-h_\ell\le (1.798+u)(1-2u^2)$。令 $s=u-0.37$，所需余量为
+\begin{align*}
+ &2.5(1-u)-(1.798+u)(1-2u^2)\\
+ &\qquad=0.0005984-0.01756s+(5.076+2u)s^2>0.
+\end{align*}
+去掉非负项 $2us^2$，所得二次式的判别式为 $-296039/25000000$。
+
+\head{情形二：$d_k<\delta$ 且 $u\ge0.55$}由 $V\le1$ 和同一 $h_\ell$ 下界，所需余量为 $2.5(1-u)-(2.101+u)(1-2u^2)$。其在 $0.55$ 处的值为 $0.077855$，一阶导数为 $2.9372$，往右二阶导数为正。
+
+\head{情形三：$d_k<\delta$ 且 $u<0.55$}此时 $V=v=1-2z^2$。由 $h_\ell\ge (1-2RF)(\gamma-u)$，只须证明
+\[
+ 3(1-2R)v-(1-2RF)(\gamma-u)\le2.5(1-u).
+\]
+左端关于 $R$ 递减，因为 $-6v+2F(\gamma-u)<0$。代入 $R=u^2/F$ 后只须
+\[
+ \frac{(W-6z^2)F}{1-2z^2}\le6u^2,\qquad W=-0.399+3.5u+2u^2(0.899-u).
+\]
+令 $W_0=-0.399+3.68u+0.6u^2$。则 $W_0-W=2u(u-0.3)^2+0.002u^2\ge0$ 且 $W_0\le1.807$。只需考虑 $W_0>6z^2$。由 $F\le a+\sqrt{1-u^2}\,z$ 及
+\[
+ (W_0-6z^2)/(1-2z^2)\le W_0-(6-2W_0)z^2,
+\]
+乘开、舍去非正三次项并对 $z$ 配方，上界为 $W_0a+W_0^2(1-u)/[4(3-W_0)]$。写 $t=u-0.3\in[-0.3,0.25]$，余量 $4(3-W_0)(6u^2-W_0a)-W_0^2(1-u)$ 精确等于
+\[
+ 0.0149139+0.858411t+16.53172t^2-48.2916t^3+0.828t^4+1.08t^5.
+\]
+若 $t\le0$，前三项判别式为 $-249340230711/10^{12}$，后三项之和非负。若 $t\ge0$，合并二、三次项，用 $16.53172-48.2916t>0$ 即可。
+\end{proof}
+\input{structured.tex}
+\input{appendix.tex}
+\end{document}
